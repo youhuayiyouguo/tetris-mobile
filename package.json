@@ -1,0 +1,22 @@
+{
+  "name": "tetris-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "手机网页版俄罗斯方块 v1.0（暗夜霓虹风 · 单链接即玩）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "publish:pages": "npm run build && node scripts/publish-gh-pages.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

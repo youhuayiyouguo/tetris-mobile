@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-25T15:05:18.543Z",
+  "sourceFile": ".sop/current/01-req.md",
+  "specSha256": "c114bd4a482659cf9bd449833fb387061974bee0baedfeee12993ed328207bae",
+  "changeType": "new_feature",
+  "riskLevel": "medium",
+  "riskScore": 1,
+  "requiresHumanApprovalAtS2": false,
+  "domains": [
+    {
+      "id": "ui",
+      "label": "User Interface & Interactive Flow",
+      "zhLabel": "前端界面与交互流程",
+      "riskWeight": 1,
+      "source": "rule",
+      "evidence": [
+        {
+          "line": 7,
+          "keyword": "iOS",
+          "excerpt": "- **Delivery Target**: 公网 HTTPS 单链接，手机（微信内置浏览器 / iOS Safari / Android Chrome）打开即玩，零安装、免账号、弱网秒开"
+        },
+        {
+          "line": 11,
+          "keyword": "移动端",
+          "excerpt": "### REQ-001 单链接即开即玩与移动端全屏适配"
+        },
+        {
+          "line": 12,
+          "keyword": "按钮",
+          "excerpt": "- **AC-001.1**: 375×667 至 430×932 竖屏视口一屏完整展示棋盘、顶部信息栏与底部按钮区，无横向/纵向滚动条，无遮挡重叠；适配 `env(safe-area-inset-top/bottom)` 与动态视口高度 "
+        }
+      ]
+    }
+  ],
+  "ignoredNegations": [
+    {
+      "line": 31,
+      "reason": "out_of_scope_heading",
+      "excerpt": "## Out of Scope（明确不做）"
+    },
+    {
+      "line": 33,
+      "reason": "out_of_scope_section",
+      "excerpt": "以下内容本次不做，也不引入相关依赖或代码："
+    },
+    {
+      "line": 35,
+      "reason": "out_of_scope_section",
+      "excerpt": "- 登录注册、账号体系、任何鉴权"
+    },
+    {
+      "line": 36,
+      "reason": "out_of_scope_section",
+      "excerpt": "- 后端服务、数据库、云函数"
+    },
+    {
+      "line": 37,
+      "reason": "out_of_scope_section",
+      "excerpt": "- 全网排行榜、联机对战、房间系统"
+    },
+    {
+      "line": 38,
+      "reason": "out_of_scope_section",
+      "excerpt": "- 道具、广告、皮肤商城、内购"
+    },
+    {
+      "line": 39,
+      "reason": "out_of_scope_section",
+      "excerpt": "- 账号同步与跨设备云存档"
+    }
+  ],
+  "requiredStages": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "stageDetails": [
+    {
+      "id": "S1",
+      "name": "Requirements & Acceptance Contract",
+      "zhName": "需求分析与验收契约",
+      "artifact": ".sop/current/01-req.md",
+      "vModelPair": "S5-L4 (UAT)"
+    },
+    {
+      "id": "S2",
+      "name": "System Architecture & Contracts",
+      "zhName": "架构与接口契约设计",
+      "artifact": ".sop/current/02-arch.md",
+      "vModelPair": "S5-L3 (System/E2E)"
+    },
+    {
+      "id": "S3",
+      "name": "Detailed Design & Task Slicing",
+      "zhName": "详细设计与任务切片",
+      "artifact": ".sop/current/03-design.md",
+      "vModelPair": "S5-L2 (Integration/Contract)"
+    },
+    {
+      "id": "S4",
+      "name": "Isolated Implementation & TDD",
+      "zhName": "隔离编码与 TDD 实现",
+      "artifact": "git branch/commits + unit tests",
+      "vModelPair": "S5-L1 (Static + Unit)"
+    },
+    {
+      "id": "S5",
+      "name": "4-Layer Verification & Anti-Cheat Gate",
+      "zhName": "四层测试验证与反作弊门禁",
+      "artifact": ".sop/current/05-verify-report.json",
+      "vModelPair": "All S1-S4 Layers"
+    },
+    {
+      "id": "S6",
+      "name": "Release Gate & Environment Smoke",
+      "zhName": "发布门禁与环境烟测",
+      "artifact": ".sop/current/06-release.md",
+      "vModelPair": "Prod/Staging Smoke"
+    }
+  ],
+  "requiredVerificationLevels": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "mandatoryChecks": [
+    "L1:static_lint_build",
+    "L2:unit_tests",
+    "S5:anti_cheat_diff_audit",
+    "L3:e2e_critical_user_flow",
+    "L3:zero_console_and_page_errors"
+  ],
+  "archRequirements": [],
+  "extractedCandidateRequirements": [
+    "**Change Type**: `new_feature`",
+    "**Risk Level**: `medium`",
+    "**Style Decision**: 老板已于 2026-12-25 拍板：同意开工 + 暗夜霓虹风",
+    "**Linear Ticket**: YOU-2 — https://linear.app/youhuayiyouguo/issue/YOU-2/手机网页版俄罗斯方块-v10暗夜霓虹风-单链接即玩",
+    "**Delivery Target**: 公网 HTTPS 单链接，手机（微信内置浏览器 / iOS Safari / Android Chrome）打开即玩，零安装、免账号、弱网秒开",
+    "**AC-001.1**: 375×667 至 430×932 竖屏视口一屏完整展示棋盘、顶部信息栏与底部按钮区，无横向/纵向滚动条，无遮挡重叠；适配 `env(safe-area-inset-top/bottom)` 与动态视口高度 `100dvh`。",
+    "**AC-002.1**: 10×20 棋盘 + 7 种标准方块（I/O/T/S/Z/J/L）+ 7-Bag 公平随机发牌（连续 7 块恰含全部 7 种形状）；碰撞检测与 90° 顺时针旋转（含贴墙踢墙 Wall Kick）永不越界穿模。",
+    "**AC-002.3**: 落点虚影（Ghost Piece）的落点与硬降最终落点 100% 一致；兼容桌面键盘方向键/空格/P。",
+    "**AC-003.1**: 底部大按钮（左/右/旋转/缓降/一键瞬落）按压即时响应且明确高亮，左/右/缓降支持长按连续触发（DAS/ARR）；棋盘手势支持轻点旋转、左右滑移动、向下轻滑加速、快速下滑瞬落，与按钮操作无冲突、无双击穿透。",
+    "**AC-004.1**: 暂停/继续可切换，暂停时彻底冻结下落与操控输入，页面 `visibilitychange` 切后台自动暂停；`localStorage` 持久保存历史最高分与静音偏好，刷新后保留，最高分仅在新纪录时更新。",
+    "**AC-004.2**: 纯代码 Web Audio 合成轻音效（移动/旋转/落定/消行/结束），无外部音频文件依赖，支持一键静音并记忆偏好。",
+    "**AC-005.2**: SoloSOP 门禁（S1–S5）与单测全绿，无 `.skip`/`.only`/`@ts-ignore`/`eslint-disable`/空 `catch`/弱化断言等作弊代码；PR 保持 Open 等待盲审与老板确认，禁止自行合并。"
+  ]
+}
